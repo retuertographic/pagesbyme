@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // JS de la web original (vanilla) y su versión minificada
+    "public/js/**",
+    "assets-web/**",
   ]),
 ]);
 
