@@ -1,0 +1,196 @@
+{
+ "/ · desktop": {
+  "kb": 1100,
+  "requests": 18,
+  "ttfb": 395,
+  "lcp": 800,
+  "cls": 0,
+  "types": {
+   "Document": 13,
+   "Stylesheet": 31,
+   "Font": 298,
+   "Script": 47,
+   "Image": 710,
+   "Preflight": 0,
+   "XHR": 0
+  },
+  "hosts": [
+   "pagesbyme.es",
+   "static.cloudflareinsights.com",
+   "challenges.cloudflare.com",
+   "cloudflareinsights.com"
+  ],
+  "cookies": []
+ },
+ "/webs-para-restaurantes · desktop": {
+  "kb": 687,
+  "requests": 19,
+  "ttfb": 384,
+  "lcp": 640,
+  "cls": 0,
+  "types": {
+   "Document": 8,
+   "Stylesheet": 31,
+   "Font": 374,
+   "Image": 253,
+   "Script": 19,
+   "Fetch": 2
+  },
+  "hosts": [
+   "pagesbyme.es",
+   "reservas.pagesbyme.es"
+  ],
+  "cookies": []
+ },
+ "/diagnostico · desktop": {
+  "kb": 349,
+  "requests": 12,
+  "ttfb": 416,
+  "lcp": 636,
+  "cls": 0.077,
+  "types": {
+   "Document": 4,
+   "Stylesheet": 31,
+   "Font": 298,
+   "Script": 15,
+   "Preflight": 0,
+   "XHR": 0
+  },
+  "hosts": [
+   "pagesbyme.es",
+   "static.cloudflareinsights.com",
+   "cloudflareinsights.com"
+  ],
+  "cookies": []
+ },
+ "/carta-qr · desktop": {
+  "kb": 175,
+  "requests": 6,
+  "ttfb": 348,
+  "lcp": 640,
+  "cls": 0,
+  "types": {
+   "Document": 3,
+   "Stylesheet": 17,
+   "Font": 153,
+   "Script": 2
+  },
+  "hosts": [
+   "pagesbyme.es"
+  ],
+  "cookies": []
+ },
+ "/recursos · desktop": {
+  "kb": 173,
+  "requests": 5,
+  "ttfb": 350,
+  "lcp": 736,
+  "cls": 0,
+  "types": {
+   "Document": 3,
+   "Stylesheet": 17,
+   "Font": 153
+  },
+  "hosts": [
+   "pagesbyme.es"
+  ],
+  "cookies": []
+ },
+ "/ · mobile": {
+  "kb": 924,
+  "requests": 17,
+  "ttfb": 203,
+  "lcp": 1128,
+  "cls": 0,
+  "types": {
+   "Document": 13,
+   "Stylesheet": 31,
+   "Script": 47,
+   "Image": 535,
+   "Font": 298,
+   "Preflight": 0,
+   "XHR": 0
+  },
+  "hosts": [
+   "pagesbyme.es",
+   "static.cloudflareinsights.com",
+   "challenges.cloudflare.com",
+   "cloudflareinsights.com"
+  ],
+  "cookies": []
+ },
+ "/webs-para-restaurantes · mobile": {
+  "kb": 687,
+  "requests": 19,
+  "ttfb": 179,
+  "lcp": 776,
+  "cls": 0,
+  "types": {
+   "Document": 8,
+   "Stylesheet": 31,
+   "Image": 253,
+   "Script": 19,
+   "Font": 374,
+   "Fetch": 2
+  },
+  "hosts": [
+   "pagesbyme.es",
+   "reservas.pagesbyme.es"
+  ],
+  "cookies": []
+ },
+ "/diagnostico · mobile": {
+  "kb": 349,
+  "requests": 12,
+  "ttfb": 183,
+  "lcp": 720,
+  "cls": 0,
+  "types": {
+   "Document": 4,
+   "Stylesheet": 31,
+   "Script": 15,
+   "Font": 298,
+   "Preflight": 0,
+   "XHR": 0
+  },
+  "hosts": [
+   "pagesbyme.es",
+   "static.cloudflareinsights.com",
+   "cloudflareinsights.com"
+  ],
+  "cookies": []
+ },
+ "/carta-qr · mobile": {
+  "kb": 175,
+  "requests": 6,
+  "ttfb": 209,
+  "lcp": 560,
+  "cls": 0,
+  "types": {
+   "Document": 3,
+   "Stylesheet": 17,
+   "Script": 2,
+   "Font": 153
+  },
+  "hosts": [
+   "pagesbyme.es"
+  ],
+  "cookies": []
+ },
+ "/recursos · mobile": {
+  "kb": 173,
+  "requests": 5,
+  "ttfb": 169,
+  "lcp": 564,
+  "cls": 0,
+  "types": {
+   "Document": 3,
+   "Stylesheet": 17,
+   "Font": 153
+  },
+  "hosts": [
+   "pagesbyme.es"
+  ],
+  "cookies": []
+ }
+}

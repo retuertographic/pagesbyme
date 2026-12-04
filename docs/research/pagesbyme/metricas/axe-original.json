@@ -1,0 +1,18 @@
+{
+ "/": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "n": 6,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "ex": [
+    ".fuente",
+    ".wa-pie > span:nth-child(1)"
+   ]
+  }
+ ],
+ "/webs-para-restaurantes": [],
+ "/diagnostico": [],
+ "/carta-qr": [],
+ "/recursos": []
+}
