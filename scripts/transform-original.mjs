@@ -29,6 +29,50 @@ const RUTAS = new Set(Object.keys(PAGINAS));
 // Correcciones de la web original (se anotan en PAGE_BRIEF.md · Hallazgos)
 const TEXT_FIXES = [];
 
+// ---------- Novedades (fase 3) ----------
+const WHATSAPP = "34922971723";
+const TELEFONO_VISIBLE = "922 97 17 23";
+const wa = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+const escAttr = (u) => u.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+
+function novedades(ruta, body, title) {
+  // 1. Formulario de propuesta → WhatsApp con el mensaje redactado, y alternativa por email
+  body = body.replace(
+    /<button type="submit" class="boton boton-lima boton-grande boton-ancho" id="form-enviar"><span>Enviar y recibir mi propuesta<\/span><i class="ph ph-paper-plane-tilt"><\/i><\/button>/,
+    `<button type="submit" class="boton boton-lima boton-grande boton-ancho" id="form-enviar"><i class="ph ph-whatsapp-logo"></i><span>Enviar por WhatsApp</span></button>` +
+      `<button type="button" class="boton boton-fantasma boton-ancho" id="form-email"><i class="ph ph-envelope-simple"></i><span>Prefiero enviarlo por email</span></button>`,
+  );
+  body = body.replace(
+    /(<ul class="contacto-directo mono">)/,
+    `$1<li><i class="ph ph-whatsapp-logo"></i><a href="${escAttr(wa("Hola PagesByMe, me gustaría pedir una propuesta para mi negocio."))}" target="_blank" rel="noopener">WhatsApp · ${TELEFONO_VISIBLE}</a></li>`,
+  );
+  body = body.replace(
+    "<p>Gracias. Revisamos tu negocio y te contactamos con tu propuesta.</p>",
+    `<p id="enviado-texto">Gracias. Revisamos tu negocio y te contactamos con tu propuesta.</p><a class="boton boton-negro" id="enviado-reabrir" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener" hidden><i class="ph ph-whatsapp-logo"></i> Abrir WhatsApp otra vez</a>`,
+  );
+
+  // 2. WhatsApp siempre a mano: en la barra móvil de la portada y botón flotante en el resto
+  body = body.replace(
+    /(<div class="barra-movil" id="barra-movil"[^>]*>)/,
+    `$1<a href="${escAttr(wa("Hola PagesByMe, vengo de vuestra web y me gustaría una propuesta para mi negocio."))}" class="boton boton-fantasma boton-wa" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>`,
+  );
+  const sector = (body.match(/data-s="mensaje" data-mensaje="([^"]+)"/) || [])[1];
+  const msgFlotante =
+    ruta === "/" ? "Hola PagesByMe, vengo de vuestra web y me gustaría una propuesta para mi negocio." :
+    sector ? `Hola PagesByMe. ${decode(sector)}` :
+    ruta === "/diagnostico" ? "Hola PagesByMe, estoy haciendo el diagnóstico de mi negocio y tengo una pregunta." :
+    ruta === "/carta-qr" ? "Hola PagesByMe, me interesa la Carta QR gratis para mi negocio." :
+    `Hola PagesByMe, vengo de la página «${title.split(" · ")[0]}» y tengo una pregunta.`;
+  body += `\n<aside aria-label="Contacto por WhatsApp"><a class="wa-flotante" href="${escAttr(wa(msgFlotante))}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i><span>WhatsApp</span></a></aside>`;
+
+  // 3. Diagnóstico → resultado directo por WhatsApp
+  body = body.replace(
+    /(<a href="\/#propuesta" class="boton boton-lima" id="diag-cta">[\s\S]*?<\/a>)/,
+    `$1<a href="${escAttr(wa("Hola PagesByMe, he hecho el diagnóstico de mi negocio."))}" class="boton boton-fantasma" id="diag-wa" data-wa="${WHATSAPP}" target="_blank" rel="noopener"><i class="ph ph-whatsapp-logo"></i> Enviar resultado por WhatsApp</a>`,
+  );
+  return body;
+}
+
 const attr = (html, re) => (html.match(re) || [])[1] || "";
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 
@@ -74,6 +118,7 @@ for (const [ruta, fichero] of Object.entries(PAGINAS)) {
   body = body.replace(/<script[\s\S]*?<\/script>/g, "");
   // Turnstile (antispam de Cloudflare ligado al dominio original): fuera en el clon estático
   body = body.replace(/<div class="cf-turnstile"[^>]*><\/div>/g, "");
+  body = novedades(ruta, body, decode(attr(head, /<title>([^<]*)<\/title>/)));
   body = body.replace(/\s(href|src|action)="([^"]*)"/g, (_, a, u) => ` ${a}="${enlace(u)}"`);
   for (const [de, a] of TEXT_FIXES) body = body.split(de).join(a);
   body = body.replace(/<img [^>]*>/g, picture);

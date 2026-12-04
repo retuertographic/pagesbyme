@@ -32,6 +32,14 @@ for (const f of html) {
   fs.writeFileSync(f, h);
 }
 
+// Página 404 propia (GitHub Pages sirve out/404.html)
+if (fs.existsSync("out/no-encontrada/index.html")) {
+  fs.copyFileSync("out/no-encontrada/index.html", "out/404.html");
+  fs.rmSync("out/no-encontrada", { recursive: true });
+  fs.rmSync("out/404", { recursive: true, force: true });
+  fs.rmSync("out/_not-found", { recursive: true, force: true });
+}
+
 // Fuera del despliegue lo que ya no referencia ningún HTML (chunks de JS)
 if (fs.existsSync("out/_next") && [...usados].length === 0) fs.rmSync("out/_next", { recursive: true });
 console.log(`strip-next-runtime: ${html.length} páginas limpias${usados.size ? `, ${usados.size} recursos de _next en uso` : ""}`);

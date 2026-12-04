@@ -73,3 +73,13 @@ y la app de reservas `reservas.pagesbyme.es` (iframe de la demo en vivo).
   `sitemap.xml` con las 13 URL y fechas, `robots.txt` y `llms.txt`.
 - Accesibilidad/móvil (`assets-web/mejoras.css`): contraste de `.fuente` y `.wa-pie`, textos ≥12 px,
   casilla de consentimiento de 24 px y enlaces del pie de 44 px de alto.
+
+### Fase 3 · Novedades
+- **Formulario → WhatsApp**: la propuesta se envía al 922 97 17 23 con el mensaje redactado (nombre, negocio,
+  contacto, Google Maps, plan y diagnóstico), con alternativa «Prefiero enviarlo por email» (`mailto:`).
+  Sustituye al envío por servidor + Turnstile, que no existe en una web estática.
+- **WhatsApp siempre a mano**: botón flotante en todas las páginas (mensaje según la página; se aparta sobre el
+  formulario y el pie) y acceso en la barra móvil de la portada. WhatsApp también en «Contacto directo».
+- **Diagnóstico → WhatsApp**: el resultado (puntuación y lo que falta) se envía directo.
+- **Página 404 propia** con accesos a propuesta, diagnóstico, WhatsApp y sectores.
+- Arreglos móvil/accesibilidad: ver fase 2 (+ contraste de «(opcional)», texto de la tarjeta de sellos).

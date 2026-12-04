@@ -13,4 +13,14 @@
     const b = e.target.closest("[data-mensaje]");
     if (b) try { sessionStorage.setItem("pbm_mensaje", b.dataset.mensaje); } catch { /* sin almacenamiento: no pasa nada */ }
   });
+  // Relanzamiento RGD: el botón flotante de WhatsApp se aparta sobre el formulario y el pie
+  const flotante = document.querySelector(".wa-flotante");
+  if (flotante && "IntersectionObserver" in window) {
+    const tapan = new Set();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? tapan.add(e.target) : tapan.delete(e.target)));
+      flotante.classList.toggle("oculto", tapan.size > 0);
+    });
+    document.querySelectorAll("#propuesta, footer").forEach((el) => io.observe(el));
+  }
 })();

@@ -38,6 +38,12 @@
       puntos >= 40 ? "Tienes una base, pero puede que estés perdiendo clientes." :
       "A tus clientes les cuesta encontrarte y reservar.";
     const faltan = Object.keys(PESOS).filter((k) => !estado[k]);
+    const wa = $("#diag-wa");   // Relanzamiento RGD: el resultado, directo por WhatsApp
+    if (wa) {
+      const texto = `Hola PagesByMe, he hecho el diagnóstico de mi negocio: ${puntos}/100.` +
+        (faltan.length ? ` Me interesa mejorar: ${faltan.map((k) => CONSEJOS[k].replace(/\.$/, "").toLowerCase()).join("; ")}.` : " ¿Qué más me recomendáis?");
+      wa.href = `https://wa.me/${wa.dataset.wa}?text=${encodeURIComponent(texto)}`;
+    }
     $("#diag-consejos").innerHTML = faltan.slice(0, 3).map((k) => `<li>${CONSEJOS[k]}</li>`).join("");
   }
   diag.addEventListener("change", evaluar);

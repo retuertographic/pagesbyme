@@ -5,7 +5,6 @@
   const SIN_MOVIMIENTO = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const PUNTERO_FINO = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const raiz = document.documentElement;
-  const cargadoEn = Date.now();
 
   if (!SIN_MOVIMIENTO) raiz.classList.add("animado");
 
@@ -253,34 +252,59 @@
     if (b) mensaje.value = `Me interesa el plan ${b.dataset.plan}.`;
   });
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
+  // Relanzamiento RGD: la propuesta se envía por WhatsApp con el mensaje ya redactado (o por email).
+  const WHATSAPP = "34922971723", EMAIL = "contacto@pagesbyme.es";
+  const DIAG = { web: "web propia", reservas: "reservas online", horario: "horario al día", carta: "carta o servicios en el móvil", fotos: "fotos recientes", resenas: "respuesta a reseñas" };
+  function validar() {
     errorEl.textContent = "";
     $$("[aria-invalid]", form).forEach((el) => el.removeAttribute("aria-invalid"));
     const d = Object.fromEntries(new FormData(form));
-    const fallo = (msg, campo) => { errorEl.textContent = msg; if (campo) { const c = form.elements[campo]; c.setAttribute("aria-invalid", "true"); c.focus(); } };
+    const fallo = (msg, campo) => { errorEl.textContent = msg; if (campo) { const c = form.elements[campo]; c.setAttribute("aria-invalid", "true"); c.focus(); } return null; };
+    if (d.web) return null; // trampa para robots
     if ((d.nombre || "").trim().length < 2) return fallo("Escribe tu nombre.", "nombre");
     if ((d.negocio || "").trim().length < 2) return fallo("Escribe el nombre de tu negocio.", "negocio");
     if (!d.telefono && !d.email) return fallo("Déjanos un teléfono o un correo para contactarte.", "telefono");
     if (d.email && !form.elements.email.checkValidity()) return fallo("Revisa el correo.", "email");
     if (!form.elements.consentimiento.checked) return fallo("Necesitamos que aceptes la política de privacidad.", "consentimiento");
-    enviar.setAttribute("aria-busy", "true");
-    try {
-      const r = await fetch("/api/propuesta", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...d, consentimiento: true, t: cargadoEn, origen, diagnostico: estadoDiag }),
-      });
-      const res = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(res.error || "No se ha podido enviar. Inténtalo de nuevo.");
-      form.hidden = true;
-      $("#enviado").hidden = false;
-      $("#enviado").scrollIntoView({ behavior: SIN_MOVIMIENTO ? "auto" : "smooth", block: "center" });
-    } catch (err) {
-      fallo(err.message);
-      if (window.turnstile) window.turnstile.reset("#f-turnstile"); // cada token sirve solo una vez
-    } finally {
-      enviar.removeAttribute("aria-busy");
+    return d;
+  }
+  function redactar(d) {
+    const l = [`Hola PagesByMe, soy ${d.nombre.trim()} y quiero pedir mi propuesta.`, "", `Negocio: ${d.negocio.trim()}`];
+    if (d.telefono) l.push(`Teléfono: ${d.telefono.trim()}`);
+    if (d.email) l.push(`Correo: ${d.email.trim()}`);
+    if (d.maps_url) l.push(`Google Maps: ${d.maps_url.trim()}`);
+    if (d.mensaje && d.mensaje.trim()) l.push("", d.mensaje.trim());
+    if (estadoDiag) {
+      const tiene = Object.keys(DIAG).filter((k) => estadoDiag[k]).map((k) => DIAG[k]);
+      l.push("", `Diagnóstico: ${tiene.length ? "ya tengo " + tiene.join(", ") : "aún no tengo nada de la lista"}.`);
     }
+    return l.join("\n");
+  }
+  function hecho(url, porWhatsapp) {
+    form.hidden = true;
+    const ok = $("#enviado"), reabrir = $("#enviado-reabrir");
+    $("h3", ok).textContent = porWhatsapp ? "¡Casi está!" : "¡Listo!";
+    $("#enviado-texto").textContent = porWhatsapp
+      ? "Te hemos abierto WhatsApp con tu mensaje ya escrito: solo tienes que darle a enviar. Te contestamos con tu propuesta."
+      : "Te hemos abierto tu correo con el mensaje ya escrito: solo tienes que enviarlo. Te contestamos con tu propuesta.";
+    if (porWhatsapp && reabrir) { reabrir.href = url; reabrir.hidden = false; }
+    ok.hidden = false;
+    ok.scrollIntoView({ behavior: SIN_MOVIMIENTO ? "auto" : "smooth", block: "center" });
+  }
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const d = validar();
+    if (!d) return;
+    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(redactar(d))}`;
+    const v = window.open(url, "_blank");
+    if (v) v.opener = null; else location.href = url;
+    hecho(url, true);
+  });
+  $("#form-email")?.addEventListener("click", () => {
+    const d = validar();
+    if (!d) return;
+    const url = `mailto:${EMAIL}?subject=${encodeURIComponent(`Propuesta para ${d.negocio.trim()}`)}&body=${encodeURIComponent(redactar(d))}`;
+    location.href = url;
+    hecho(url, false);
   });
 })();
