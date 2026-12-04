@@ -1,0 +1,134 @@
+{
+ "/": {
+  "pageWidth": 390,
+  "viewport": 390,
+  "overflow": [
+   [
+    "div.movil.movil-3",
+    86
+   ],
+   [
+    "div.movil-marco",
+    86
+   ],
+   [
+    "img",
+    86
+   ],
+   [
+    "#cinta",
+    1178
+   ],
+   [
+    "span",
+    181
+   ],
+   [
+    "span",
+    401
+   ],
+   [
+    "span",
+    588
+   ],
+   [
+    "span",
+    796
+   ],
+   [
+    "span",
+    976
+   ],
+   [
+    "span",
+    1178
+   ]
+  ],
+  "tiny": [],
+  "taps": [
+   [
+    "#f-consentimiento",
+    "24×24",
+    ""
+   ]
+  ],
+  "noAlt": [],
+  "badLinks": []
+ },
+ "/webs-para-restaurantes/": {
+  "pageWidth": 390,
+  "viewport": 390,
+  "overflow": [],
+  "tiny": [],
+  "taps": [],
+  "noAlt": [],
+  "badLinks": []
+ },
+ "/diagnostico/": {
+  "pageWidth": 390,
+  "viewport": 390,
+  "overflow": [],
+  "tiny": [],
+  "taps": [
+   [
+    "input",
+    "13×13",
+    ""
+   ],
+   [
+    "input",
+    "13×13",
+    ""
+   ],
+   [
+    "input",
+    "13×13",
+    ""
+   ],
+   [
+    "input",
+    "13×13",
+    ""
+   ],
+   [
+    "input",
+    "13×13",
+    ""
+   ],
+   [
+    "input",
+    "13×13",
+    ""
+   ]
+  ],
+  "noAlt": [],
+  "badLinks": []
+ },
+ "/carta-qr/": {
+  "pageWidth": 390,
+  "viewport": 390,
+  "overflow": [],
+  "tiny": [],
+  "taps": [],
+  "noAlt": [],
+  "badLinks": []
+ },
+ "/recursos/": {
+  "pageWidth": 390,
+  "viewport": 390,
+  "overflow": [],
+  "tiny": [],
+  "taps": [],
+  "noAlt": [],
+  "badLinks": []
+ },
+ "/404.html": {
+  "pageWidth": 390,
+  "viewport": 390,
+  "overflow": [],
+  "tiny": [],
+  "taps": [],
+  "noAlt": [],
+  "badLinks": []
+ }
+}

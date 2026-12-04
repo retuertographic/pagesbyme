@@ -1,0 +1,304 @@
+{
+  "cliente": {
+    "nombre": "PagesByMe",
+    "dominio": "pagesbyme.es",
+    "logo": "assets/cliente-logo.png"
+  },
+  "fecha": "Diciembre 2026",
+  "titulo": [
+    "De la web actual",
+    "a la nueva PagesByMe"
+  ],
+  "lead": "Tres estados en un mismo informe: cómo está hoy pagesbyme.es, cómo queda después de optimizarla y qué se ha añadido para que contactar sea más fácil y directo.",
+  "estados_portada": [
+    "pagesbyme.es",
+    "velocidad, buscadores, accesibilidad, móvil",
+    "WhatsApp en toda la web y página 404"
+  ],
+  "portada": {
+    "escritorio": "assets/nueva-inicio-desk.jpg",
+    "url": "PagesByMe · /",
+    "movil": "assets/nueva-inicio-mob.jpg"
+  },
+  "resumen": {
+    "titulo": "Tres estados de una misma web",
+    "intro": "La web actual ya está bien hecha: es rápida y cuidada. La nueva versión <b>conserva su diseño y sus textos al píxel</b>, pesa mucho menos, se entiende mejor en Google y añade <b>WhatsApp con el mensaje ya escrito</b> en todos los puntos de contacto.",
+    "actual": [
+      "13 páginas: inicio, 5 sectores, diagnóstico, carta QR, herramientas y legales.",
+      "La portada pesa 1,13 MB en escritorio: las capturas de trabajos van en JPG grande.",
+      "Sin datos estructurados para Google; 4 páginas legales sin descripción.",
+      "6 textos con poco contraste y textos de 11 px en móvil.",
+      "Sin teléfono ni WhatsApp: solo formulario y correo."
+    ],
+    "optimizada": [
+      "Portada de 1,13 MB a 0,20 MB en escritorio (−83 %).",
+      "Contenido principal en móvil en 0,53–0,86 s (antes 0,56–1,13 s).",
+      "Datos estructurados, preguntas frecuentes para Google, sitemap completo y llms.txt.",
+      "0 incidencias de accesibilidad (axe-core) en las páginas medidas."
+    ],
+    "novedades": [
+      "El formulario de propuesta llega por WhatsApp, ya redactado.",
+      "Botón de WhatsApp en todas las páginas, con un mensaje según la página.",
+      "El resultado del diagnóstico se envía por WhatsApp en un toque.",
+      "Página 404 propia que reconduce a la propuesta y a los sectores."
+    ],
+    "kpis": [
+      {
+        "valor": "−83 %",
+        "texto": "de peso en la portada (1,13 → 0,20 MB en escritorio)"
+      },
+      {
+        "valor": "−65 %",
+        "texto": "de peso en móvil en las 5 páginas medidas"
+      },
+      {
+        "valor": "6 → 0",
+        "texto": "incidencias de accesibilidad en las páginas medidas"
+      },
+      {
+        "valor": "5",
+        "texto": "accesos a WhatsApp con el mensaje ya escrito",
+        "novedad": true
+      }
+    ],
+    "nota_medicion": "Mediciones de laboratorio con Chromium el 4 de diciembre de 2026, el mismo día para las dos webs: escritorio 1440×900 y móvil 390×844 con red 4G (150 ms, 10 Mbit/s) y CPU ×4 más lenta; sin caché, mediana de tres pases. Accesibilidad con axe-core."
+  },
+  "comparativas": [
+    {
+      "titulo": "Técnica: velocidad, buscadores y accesibilidad",
+      "filas": [
+        [
+          "Peso de la portada",
+          "1,13 MB en escritorio · 0,95 MB en móvil",
+          "0,20 MB en escritorio · 0,32 MB en móvil",
+          "—"
+        ],
+        [
+          "Capturas de trabajos",
+          "JPG de 780 px (140–260 KB cada una)",
+          "AVIF/WebP al tamaño de cada pantalla: la portada pasa de 710 KB a 67 KB en imágenes",
+          "—"
+        ],
+        [
+          "Tipografías e iconos",
+          "Fuente de iconos completa (más de 1.500 iconos) y fuente principal de 131 KB",
+          "Solo los 31 iconos que se usan y la fuente recortada a lo necesario: de 298 KB a 94 KB",
+          "—"
+        ],
+        [
+          "Contenido principal visible (LCP) en móvil",
+          "0,56–1,13 s",
+          "0,53–0,86 s",
+          "—"
+        ],
+        [
+          "Datos estructurados (Google)",
+          "Ninguno",
+          "Empresa, servicio por sector, migas de pan y 13 preguntas frecuentes de la portada + 3 por sector",
+          "—"
+        ],
+        [
+          "Descripción y vista al compartir",
+          "4 páginas legales sin descripción; imagen para redes con ruta incompleta",
+          "Descripción, título e imagen correctos en las 13 páginas",
+          "—"
+        ],
+        [
+          "Sitemap y buscadores con IA",
+          "12 de 13 páginas, sin fechas; sin llms.txt",
+          "Las 13 páginas con fecha; llms.txt con el resumen del estudio",
+          "—"
+        ],
+        [
+          "Accesibilidad (axe-core)",
+          "6 textos con contraste insuficiente en la portada",
+          "0 incidencias en las 5 páginas medidas",
+          "0 incidencias también en la 404 nueva"
+        ],
+        [
+          "Móvil",
+          "5 textos de menos de 12 px; enlaces del pie de 21 px de alto",
+          "Textos de 12 px o más; enlaces del pie de 44 px",
+          "—"
+        ]
+      ]
+    },
+    {
+      "titulo": "Negocio: contacto y propuestas",
+      "filas": [
+        [
+          "Teléfono / WhatsApp",
+          "No aparece en la web",
+          "—",
+          "WhatsApp 922 97 17 23 en contacto, barra móvil y botón flotante"
+        ],
+        [
+          "Formulario de propuesta",
+          "Envío con verificación «no soy un robot»; el negocio espera la respuesta",
+          "—",
+          "Abre WhatsApp con el mensaje redactado; alternativa por email"
+        ],
+        [
+          "Plan elegido y diagnóstico",
+          "Se pasan al formulario",
+          "—",
+          "Llegan dentro del mensaje de WhatsApp"
+        ],
+        [
+          "Diagnóstico gratis",
+          "Lleva al formulario",
+          "—",
+          "«Enviar resultado por WhatsApp» con la puntuación y lo que falta"
+        ],
+        [
+          "Botón de contacto fijo",
+          "Solo en la portada en móvil (precios y propuesta)",
+          "—",
+          "WhatsApp en todas las páginas, con mensaje según el sector"
+        ],
+        [
+          "Página no encontrada",
+          "Página de error genérica",
+          "—",
+          "404 propia con propuesta, diagnóstico, WhatsApp y sectores"
+        ]
+      ],
+      "nota": "«—» indica que en ese estado no hay cambio respecto al anterior."
+    }
+  ],
+  "metricas": {
+    "original": "../metricas/original.json",
+    "optimizada": "../metricas/optimizada.json",
+    "paginas": [
+      {
+        "nombre": "Inicio",
+        "ruta_original": "/",
+        "ruta_nueva": "/"
+      },
+      {
+        "nombre": "Restaurantes",
+        "ruta_original": "/webs-para-restaurantes",
+        "ruta_nueva": "/webs-para-restaurantes/"
+      },
+      {
+        "nombre": "Diagnóstico",
+        "ruta_original": "/diagnostico",
+        "ruta_nueva": "/diagnostico/"
+      },
+      {
+        "nombre": "Carta QR",
+        "ruta_original": "/carta-qr",
+        "ruta_nueva": "/carta-qr/"
+      },
+      {
+        "nombre": "Herramientas",
+        "ruta_original": "/recursos",
+        "ruta_nueva": "/recursos/"
+      }
+    ],
+    "tarjetas": [
+      {
+        "titulo": "Imágenes a medida",
+        "texto": "Cada captura se sirve en AVIF o WebP al ancho que pide la pantalla, con su hueco reservado."
+      },
+      {
+        "titulo": "Fuentes ligeras",
+        "texto": "Solo los iconos y letras que se usan: el mismo aspecto con un tercio del peso."
+      },
+      {
+        "titulo": "Menos peticiones",
+        "texto": "Estilos en un solo fichero y sin scripts de terceros: la portada pasa de 18 a 11 peticiones."
+      }
+    ]
+  },
+  "hallazgos": [
+    {
+      "img": "assets/h1-inicio-desk.jpg",
+      "url": "pagesbyme.es",
+      "texto": "<b>Poco contraste.</b> La fuente de los datos y el pie del widget de horario no se leen bien."
+    },
+    {
+      "img": "assets/h2-inicio-desk.jpg",
+      "url": "pagesbyme.es/#propuesta",
+      "texto": "<b>Sin teléfono ni WhatsApp.</b> Solo Instagram y correo para contactar."
+    },
+    {
+      "img": "assets/h4-webs-para-bares-mob.jpg",
+      "url": "pagesbyme.es/webs-para-bares",
+      "texto": "<b>Enlaces pequeños en móvil.</b> Los del pie miden 21 px de alto; lo recomendable son 44 px."
+    }
+  ],
+  "novedades": [
+    {
+      "titulo": "La propuesta llega por WhatsApp",
+      "intro": "El formulario mantiene sus campos, pero ahora abre WhatsApp con todo ya escrito: el negocio solo pulsa «enviar».",
+      "capturas": [
+        {
+          "img": "assets/nov-formulario.jpg",
+          "url": "PagesByMe · /#propuesta",
+          "texto": "<b>Formulario con WhatsApp.</b> Botón principal por WhatsApp y alternativa por email; el número, también a la vista."
+        },
+        {
+          "img": "assets/nov-enviado.jpg",
+          "url": "PagesByMe · /#propuesta",
+          "texto": "<b>Confirmación clara.</b> Explica el último paso y permite volver a abrir WhatsApp."
+        }
+      ],
+      "destacado": {
+        "titulo": "Cómo llega una propuesta.",
+        "texto": "Al pulsar «Enviar por WhatsApp», el estudio recibe un mensaje así:",
+        "mensaje": "Hola PagesByMe, soy Lucía y quiero pedir mi propuesta.<br>Negocio: Bar La Esquina · Teléfono: 600 123 456<br>Me interesa el plan Esencial."
+      }
+    },
+    {
+      "titulo": "WhatsApp siempre a mano",
+      "intro": "Un botón fijo en todas las páginas, que se aparta al llegar al formulario y al pie. Cada página escribe su propio mensaje: en la de peluquerías, por ejemplo, ya dice que el cliente tiene una peluquería.",
+      "capturas": [
+        {
+          "img": "assets/nov-flotante-desk.jpg",
+          "url": "PagesByMe · /webs-para-peluquerias",
+          "texto": "<b>Botón flotante.</b> Con el color de la marca, abajo a la derecha."
+        },
+        {
+          "img": "assets/nov-barra-movil.jpg",
+          "url": "PagesByMe · /",
+          "texto": "<b>Barra móvil.</b> WhatsApp junto a «Ver precios» y «Pide tu propuesta»."
+        }
+      ],
+      "columnas": [
+        {
+          "titulo": "Mensaje por página",
+          "texto": "Portada, sectores, diagnóstico, carta QR y legales, cada uno con su texto."
+        },
+        {
+          "titulo": "Sin tapar nada",
+          "texto": "Se esconde sobre el formulario y el pie, y en móvil es un círculo de 56 px."
+        },
+        {
+          "titulo": "Mismo estilo",
+          "texto": "Usa el lima y la tipografía de la web: parece que siempre estuvo ahí."
+        }
+      ]
+    },
+    {
+      "titulo": "Diagnóstico y página 404",
+      "capturas": [
+        {
+          "img": "assets/nov-diagnostico.jpg",
+          "url": "PagesByMe · /diagnostico",
+          "texto": "<b>Resultado por WhatsApp.</b> Envía la puntuación y lo que le falta al negocio, en un toque."
+        },
+        {
+          "img": "assets/nov-404.jpg",
+          "url": "PagesByMe · /404",
+          "texto": "<b>Página 404 propia.</b> Quien llega a un enlace roto sigue a un paso de pedir su propuesta."
+        }
+      ],
+      "destacado": {
+        "titulo": "El diagnóstico, convertido en conversación.",
+        "texto": "Con dos casillas marcadas, el mensaje que se envía dice:",
+        "mensaje": "Hola PagesByMe, he hecho el diagnóstico de mi negocio: 40/100. Me interesa mejorar: reservas o citas online que te lleguen solas; carta o servicios fáciles de ver desde el móvil; fotos recientes que den ganas de ir; responder a las reseñas: genera confianza."
+      }
+    }
+  ]
+}
