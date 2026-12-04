@@ -1,0 +1,64 @@
+@font-face {
+  font-family: "Phosphor";
+  src: url("./phosphor-sub.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.ph {
+  
+  font-family: "Phosphor" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph.ph-armchair:before{content:"\e012"}
+.ph.ph-arrow-right:before{content:"\e06c"}
+.ph.ph-arrow-up-right:before{content:"\e092"}
+.ph.ph-bell-ringing:before{content:"\e5e8"}
+.ph.ph-bell-simple-ringing:before{content:"\e5ea"}
+.ph.ph-calendar-check:before{content:"\e712"}
+.ph.ph-check:before{content:"\e182"}
+.ph.ph-clock:before{content:"\e19a"}
+.ph.ph-clock-countdown:before{content:"\ed2c"}
+.ph.ph-device-mobile:before{content:"\e1e0"}
+.ph.ph-envelope-simple:before{content:"\e218"}
+.ph.ph-first-aid-kit:before{content:"\e570"}
+.ph.ph-fork-knife:before{content:"\e262"}
+.ph.ph-gift:before{content:"\e276"}
+.ph.ph-hand-coins:before{content:"\ea8c"}
+.ph.ph-hand-tap:before{content:"\ec90"}
+.ph.ph-images:before{content:"\e836"}
+.ph.ph-info:before{content:"\e2ce"}
+.ph.ph-instagram-logo:before{content:"\e2d0"}
+.ph.ph-lightning:before{content:"\e2de"}
+.ph.ph-paper-plane-tilt:before{content:"\e398"}
+.ph.ph-phone:before{content:"\e3b8"}
+.ph.ph-plus:before{content:"\e3d4"}
+.ph.ph-scissors:before{content:"\eae0"}
+.ph.ph-seal-check:before{content:"\e606"}
+.ph.ph-shield-check:before{content:"\e40c"}
+.ph.ph-star:before{content:"\e46a"}
+.ph.ph-timer:before{content:"\e492"}
+.ph.ph-users-three:before{content:"\e68e"}
+.ph.ph-whatsapp-logo:before{content:"\e5d0"}
+.ph.ph-x:before{content:"\e4f6"}

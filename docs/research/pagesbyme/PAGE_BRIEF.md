@@ -61,3 +61,15 @@ y la app de reservas `reservas.pagesbyme.es` (iframe de la demo en vivo).
 
 ## Correcciones aplicadas en el clon
 (se completa en las fases 2 y 3)
+
+### Fase 2 · Optimización
+- Capturas de trabajos: JPG 780 px → AVIF/WebP a 320/480/640/780 px con `srcset`/`sizes` (`scripts/optimize-images.mjs`).
+- Iconos: fuente Phosphor completa (147 KB + 78 KB CSS) → subconjunto de los 31 iconos usados (4,7 KB + 2 KB).
+- Fuente principal: Bricolage variable 131 KB → 67 KB (pesos 400–800 y tamaño óptico; fuera anchos y glifos sin uso).
+- CSS en un solo fichero minificado (3 peticiones → 1); JS minificado (`scripts/build-assets.mjs`, en `prebuild`).
+- Sin runtime de React/Next en el HTML; sin Turnstile ni beacon de analítica del dominio original.
+- SEO: descripciones en las 4 páginas legales, Open Graph/Twitter con imagen absoluta en todas, JSON-LD
+  (`ProfessionalService`, `WebSite`, migas, `Service` por sector, `FAQPage` en inicio y sectores),
+  `sitemap.xml` con las 13 URL y fechas, `robots.txt` y `llms.txt`.
+- Accesibilidad/móvil (`assets-web/mejoras.css`): contraste de `.fuente` y `.wa-pie`, textos ≥12 px,
+  casilla de consentimiento de 24 px y enlaces del pie de 44 px de alto.

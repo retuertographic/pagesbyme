@@ -43,6 +43,23 @@ function enlace(url) {
   return `{{B}}${url}`;
 }
 
+// Capturas en AVIF/WebP a varios anchos (scripts/optimize-images.mjs). Se ven a 175–300 px CSS.
+const VARIANTES = fs.readdirSync("public/img/opt");
+function picture(imgTag) {
+  const src = (imgTag.match(/src="\{\{B\}\}\/img\/(?:casos\/)?([a-z0-9-]+)\.jpg"/) || [])[1];
+  if (!src) return imgTag;
+  const anchos = VARIANTES.filter((f) => f.startsWith(src + "-") && f.endsWith(".webp"))
+    .map((f) => Number(f.slice(src.length + 1, -5))).filter(Boolean).sort((a, b) => a - b);
+  if (!anchos.length) return imgTag;
+  const set = (ext) => anchos.map((w) => `{{B}}/img/opt/${src}-${w}.${ext} ${w}w`).join(", ");
+  const sizes = src === "placa-nfc" ? "(max-width: 720px) 72vw, 330px" : "(max-width: 900px) 220px, 300px";
+  const fallback = anchos.includes(640) ? 640 : anchos[anchos.length - 1];
+  const img = imgTag
+    .replace(/src="[^"]*"/, `src="{{B}}/img/opt/${src}-${fallback}.webp"`)
+    .replace(/<img/, `<img decoding="async"`);
+  return `<picture><source type="image/avif" srcset="${set("avif")}" sizes="${sizes}"><source type="image/webp" srcset="${set("webp")}" sizes="${sizes}">${img}</picture>`;
+}
+
 const salida = {};
 for (const [ruta, fichero] of Object.entries(PAGINAS)) {
   const html = fs.readFileSync(path.join(ORIG, fichero), "utf8");
@@ -53,12 +70,13 @@ for (const [ruta, fichero] of Object.entries(PAGINAS)) {
   const scripts = [...body.matchAll(/<script[^>]*src="([^"]+)"[^>]*><\/script>/g)]
     .map((m) => m[1])
     .filter((s) => s.startsWith("/"))
-    .map((s) => s.split("?")[0]);
+    .map((s) => s.split("?")[0].replace(/^\/([a-z]+)\.js$/, "/js/$1.min.js"));
   body = body.replace(/<script[\s\S]*?<\/script>/g, "");
   // Turnstile (antispam de Cloudflare ligado al dominio original): fuera en el clon estático
   body = body.replace(/<div class="cf-turnstile"[^>]*><\/div>/g, "");
   body = body.replace(/\s(href|src|action)="([^"]*)"/g, (_, a, u) => ` ${a}="${enlace(u)}"`);
   for (const [de, a] of TEXT_FIXES) body = body.split(de).join(a);
+  body = body.replace(/<img [^>]*>/g, picture);
 
   salida[ruta] = {
     bodyClass: attr(bodyTag, /class="([^"]*)"/),
@@ -69,6 +87,11 @@ for (const [ruta, fichero] of Object.entries(PAGINAS)) {
     ogImage: attr(head, /<meta property="og:image" content="([^"]*)"/),
     robots: attr(head, /<meta name="robots" content="([^"]*)"/),
     scripts,
+    h1: decode(attr(body, /<h1[^>]*>([\s\S]*?)<\/h1>/).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()),
+    faq: [...body.matchAll(/<details class="pregunta"><summary>([\s\S]*?)<i[^>]*><\/i><\/summary>([\s\S]*?)<\/details>/g)].map((m) => ({
+      q: decode(m[1].replace(/<[^>]+>/g, "").trim()),
+      a: decode(m[2].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()),
+    })),
     html: body.trim(),
   };
 }

@@ -7,5 +7,7 @@ export interface Pagina {
   ogImage: string;
   robots: string;
   scripts: string[];
+  h1: string;
+  faq: { q: string; a: string }[];
   html: string;
 }

@@ -1,0 +1,20 @@
+/* Mejoras del relanzamiento (Retuerto Graphic Design) sobre estilos.css original. */
+
+/* Imágenes AVIF/WebP: <picture> no debe alterar la maqueta original */
+picture { display: contents; }
+
+/* Accesibilidad: contraste suficiente en textos pequeños (antes --gris-2 sobre negro, 3,2:1) */
+.fuente, .wa-pie { color: var(--gris) !important; }
+.form-legal { color: var(--gris); }
+
+/* Texto mínimo de 12 px en móvil */
+.plan-etiqueta, .form-legal { font-size: .78rem !important; }
+.ui-cab .mono { font-size: .78rem; }
+@media (max-width: 720px) {
+  .fuente { font-size: .78rem; }
+}
+
+/* Objetivos táctiles */
+.consentimiento { grid-template-columns: 26px 1fr; }
+.consentimiento input { width: 24px; height: 24px; }
+.pie-sectores a { display: inline-flex; align-items: center; min-height: 44px; }
